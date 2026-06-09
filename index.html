@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagram E-Gepatan — Per Iterasi</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f4f8;color:#1a202c;min-height:100vh}
+header{background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 50%,#388e3c 100%);color:#fff;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+header h1{font-size:1.75rem;font-weight:700;letter-spacing:-.5px}
+header p{margin-top:6px;opacity:.85;font-size:.95rem}
+.tabs{background:#fff;border-bottom:1px solid #e2e8f0;display:flex;gap:0;padding:0 32px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.tab-btn{padding:16px 28px;border:none;background:none;cursor:pointer;font-size:.95rem;font-weight:600;color:#718096;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+.tab-btn:hover{color:#2e7d32}
+.tab-btn.active{color:#2e7d32;border-bottom-color:#2e7d32}
+.main{max-width:1400px;margin:0 auto;padding:32px}
+.section{display:none}
+.section.active{display:block}
+.section-header{margin-bottom:28px}
+.section-header h2{font-size:1.5rem;font-weight:700;color:#1a202c}
+.section-header p{color:#718096;margin-top:6px}
+.iter-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.iter1 .iter-badge{background:#e8f5e9;color:#1b5e20}
+.iter2 .iter-badge{background:#e3f2fd;color:#1565c0}
+.iter3 .iter-badge{background:#f3e5f5;color:#6a1b9a}
+.diagrams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(700px,1fr));gap:24px}
+.diagram-card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.06);overflow:hidden;display:flex;flex-direction:column}
+.card-header{padding:18px 22px 14px;border-bottom:1px solid #f0f4f8;display:flex;align-items:flex-start;gap:12px}
+.type-badge{padding:3px 10px;border-radius:6px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;margin-top:2px}
+.type-usecase{background:#e3f2fd;color:#1565c0}
+.type-class{background:#f3e5f5;color:#6a1b9a}
+.type-activity{background:#e8f5e9;color:#1b5e20}
+.card-header-info h3{font-size:1rem;font-weight:700;color:#1a202c;line-height:1.3}
+.card-header-info p{font-size:.82rem;color:#718096;margin-top:3px}
+.diagram-wrapper{padding:20px;flex:1;overflow:auto;min-height:200px;display:flex;align-items:center;justify-content:center}
+.diagram-wrapper svg{max-width:100%;height:auto}
+.loading{color:#a0aec0;font-size:.9rem;text-align:center;padding:40px}
+.error-msg{color:#e53e3e;font-size:.85rem;text-align:center;padding:20px;background:#fff5f5;border-radius:8px;margin:16px}
+.card-footer{padding:14px 22px;border-top:1px solid #f0f4f8;display:flex;justify-content:flex-end}
+.download-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;background:#2e7d32;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:.875rem;font-weight:600;transition:background .2s,transform .1s}
+.download-btn:hover{background:#1b5e20}
+.download-btn:active{transform:scale(.97)}
+.download-btn svg{width:16px;height:16px}
+.divider{margin:32px 0;border:none;border-top:2px dashed #e2e8f0}
+.group-title{font-size:1.1rem;font-weight:700;color:#4a5568;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.group-title::before{content:'';display:block;width:4px;height:20px;border-radius:2px;background:#2e7d32}
+@media(max-width:800px){.diagrams-grid{grid-template-columns:1fr}.main{padding:16px}.tabs{padding:0 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Diagram Sistem E-Gepatan</h1>
+  <p>Use Case, Class &amp; Activity Diagram — Iterasi 1, 2 &amp; 3</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showTab('iter1',this)">Iterasi 1 — Fondasi</button>
+  <button class="tab-btn" onclick="showTab('iter2',this)">Iterasi 2 — Transaksi</button>
+  <button class="tab-btn" onclick="showTab('iter3',this)">Iterasi 3 — Laporan</button>
+</nav>
+
+<div class="main">
+
+<!-- ═══════════════════════════ ITERASI 1 ═══════════════════════════ -->
+<div id="iter1" class="section active iter1">
+  <div class="section-header">
+    <span class="iter-badge">Iterasi 1</span>
+    <h2>Fondasi Marketplace</h2>
+    <p>Autentikasi, manajemen akun petani, pengelolaan produk, dan opsi pengiriman dasar.</p>
+  </div>
+
+  <p class="group-title">Use Case Diagram</p>
+  <div class="diagrams-grid">
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-usecase">Use Case</span>
+        <div class="card-header-info">
+          <h3>Use Case Diagram — Iterasi 1</h3>
+          <p>Fondasi Marketplace: Login, Register, Kelola Produk, Tambah Petani, Atur Pengiriman</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-uc1"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-uc1','use-case-iterasi1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="group-title">Class Diagram</p>
+  <div class="diagrams-grid">
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-class">Class</span>
+        <div class="card-header-info">
+          <h3>Class Diagram — Iterasi 1</h3>
+          <p>Struktur kelas: User, Petani, Pembeli, KetuaKT, Poktan, Product, Stock, StockLog, Infotanaman</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-class1"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-class1','class-diagram-iterasi1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="group-title">Activity Diagrams</p>
+  <div class="diagrams-grid">
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Login (US-01)</h3>
+          <p>Alur autentikasi pengguna dan routing berdasarkan role</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a1-login"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a1-login','activity-login-iterasi1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Register Pembeli (US-02)</h3>
+          <p>Alur pendaftaran akun mandiri oleh calon pembeli</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a1-register"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a1-register','activity-register-iterasi1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Tambah Akun Petani (US-03)</h3>
+          <p>Alur pendaftaran akun petani oleh Ketua Kelompok Tani</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a1-petani"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a1-petani','activity-tambah-petani-iterasi1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Kelola Produk (US-04)</h3>
+          <p>Alur tambah, edit, dan arsipkan produk oleh petani</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a1-produk"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a1-produk','activity-kelola-produk-iterasi1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Atur Opsi Pengiriman (US-05)</h3>
+          <p>Alur pengaturan delivery/pickup oleh petani</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a1-pengiriman"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a1-pengiriman','activity-atur-pengiriman-iterasi1')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════ ITERASI 2 ═══════════════════════════ -->
+<div id="iter2" class="section iter2">
+  <div class="section-header">
+    <span class="iter-badge">Iterasi 2</span>
+    <h2>Transaksi dan Pengiriman</h2>
+    <p>Checkout, status pesanan, rekomendasi kendaraan Fuzzy Logic, setting tarif, dan penyesuaian ongkir.</p>
+  </div>
+
+  <p class="group-title">Use Case Diagram</p>
+  <div class="diagrams-grid">
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-usecase">Use Case</span>
+        <div class="card-header-info">
+          <h3>Use Case Diagram — Iterasi 2</h3>
+          <p>Checkout, Ubah Status, Rekomendasi Kendaraan, Setting Tarif, Sesuaikan Ongkir</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-uc2"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-uc2','use-case-iterasi2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="group-title">Class Diagram</p>
+  <div class="diagrams-grid">
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-class">Class</span>
+        <div class="card-header-info">
+          <h3>Class Diagram — Iterasi 2</h3>
+          <p>Struktur kelas: User, Order, OrderItem, Shipment, Vehicle, FuzzyShippingService, Product</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-class2"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-class2','class-diagram-iterasi2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="group-title">Activity Diagrams</p>
+  <div class="diagrams-grid">
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Checkout Pesanan (US-06)</h3>
+          <p>Alur checkout, split order per seller, kalkulasi geo & fuzzy</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a2-checkout"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a2-checkout','activity-checkout-iterasi2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Siklus Status Pesanan (US-07)</h3>
+          <p>Mesin status pesanan dari WAITING_SHIPPING hingga DONE/CANCELED</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a2-status"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a2-status','activity-status-pesanan-iterasi2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Rekomendasi Kendaraan Fuzzy (US-08)</h3>
+          <p>Algoritma Fuzzy Logic Mamdani: Fuzzifikasi → Inferensi → Agregasi → Defuzzifikasi</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a2-fuzzy"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a2-fuzzy','activity-fuzzy-kendaraan-iterasi2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Setting Tarif Ongkir (US-09)</h3>
+          <p>Alur Gapoktan menetapkan tarif per km per kendaraan</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a2-tarif"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a2-tarif','activity-setting-tarif-iterasi2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Sesuaikan Ongkos Kirim (US-10)</h3>
+          <p>Alur petani memilih kendaraan, hitung ongkir, dan adjustment cost</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a2-ongkir"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a2-ongkir','activity-sesuaikan-ongkir-iterasi2')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════ ITERASI 3 ═══════════════════════════ -->
+<div id="iter3" class="section iter3">
+  <div class="section-header">
+    <span class="iter-badge">Iterasi 3</span>
+    <h2>Laporan</h2>
+    <p>Laporan penjualan petani dan rekap transaksi kelompok tani untuk Gapoktan.</p>
+  </div>
+
+  <p class="group-title">Use Case Diagram</p>
+  <div class="diagrams-grid">
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-usecase">Use Case</span>
+        <div class="card-header-info">
+          <h3>Use Case Diagram — Iterasi 3</h3>
+          <p>Lihat Laporan Penjualan (US-12) &amp; Rekap Transaksi Poktan (US-13)</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-uc3"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-uc3','use-case-iterasi3')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="group-title">Class Diagram</p>
+  <div class="diagrams-grid">
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-class">Class</span>
+        <div class="card-header-info">
+          <h3>Class Diagram — Iterasi 3</h3>
+          <p>Struktur kelas laporan: OrderController, LaporanPenjualan, RekapTransaksiPoktan, Poktan, Order, OrderItem</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-class3"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-class3','class-diagram-iterasi3')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <p class="group-title">Activity Diagrams</p>
+  <div class="diagrams-grid">
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Laporan Penjualan Petani (US-12)</h3>
+          <p>Alur kueri agregasi dan tampilan dasbor laporan penjualan petani</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a3-laporan"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a3-laporan','activity-laporan-petani-iterasi3')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <div class="card-header">
+        <span class="type-badge type-activity">Activity</span>
+        <div class="card-header-info">
+          <h3>Activity: Rekap Transaksi Gapoktan (US-13)</h3>
+          <p>Alur kueri non-finansial dan tampilan rekap aktivitas per Poktan</p>
+        </div>
+      </div>
+      <div class="diagram-wrapper" id="w-a3-rekap"><div class="loading">Memuat diagram…</div></div>
+      <div class="card-footer">
+        <button class="download-btn" onclick="downloadPng('w-a3-rekap','activity-rekap-gapoktan-iterasi3')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PNG
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose',
+  flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+  classDiagram: { useMaxWidth: true }
+});
+
+/* ─── Diagram definitions ─────────────────────────────────────────── */
+const DIAGRAMS = {
+
+/* ══ ITERASI 1 ══════════════════════════════════════════════════════ */
+'w-uc1': `flowchart LR
+    A["👤 Calon Pembeli"]
+    B["🛒 Pembeli"]
+    C["👨‍🌾 Petani"]
+    D["👥 Ketua Kelompok Tani"]
+    A -.->|mendaftar menjadi| B
+    subgraph SYS["Sistem E-Gepatan — Iterasi 1"]
+        UC1(["US-01: Login Ke Sistem"])
+        UC2(["US-02: Mendaftar Akun (Register Pembeli)"])
+        UC3(["US-03: Mendaftarkan Akun Petani"])
+        UC4(["US-04: Mengelola Produk (CRUD)"])
+        UC5(["US-05: Mengatur Opsi Pengiriman"])
+    end
+    A --> UC2
+    B --> UC1
+    C --> UC1
+    D --> UC1
+    D --> UC3
+    C --> UC4
+    C --> UC5
+    classDef actor fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b
+    classDef uc fill:#f1f8e9,stroke:#558b2f,stroke-width:2px,color:#2e7d32
+    class A,B,C,D actor
+    class UC1,UC2,UC3,UC4,UC5 uc`,
+
+'w-class1': `classDiagram
+    User <|-- Petani : level=petani
+    User <|-- Pembeli : level=pembeli
+    User <|-- KetuaKelompokTani : level=ketua_kt
+    Poktan "1" --o "0..*" User : hasMany
+    User "1" --o "0..*" Product : hasMany seller
+    Product "1" --* "1" Stock : composition
+    Infotanaman "1" --o "0..*" Product : hasMany
+    Product "1" --* "0..*" StockLog : hasMany
+    class User {
+        +BigInteger id
+        +String name
+        +String no_hp
+        +String alamat
+        +String password
+        +String level
+        +BigInteger poktan_id
+        +Decimal latitude
+        +Decimal longitude
+        +poktan() BelongsTo
+        +products() HasMany
+    }
+    class Petani {
+        +addStock(productId, qty)
+        +manageProducts()
+        +updateDeliveryOptions()
+    }
+    class Pembeli {
+        +registerAccount()
+        +viewProducts()
+    }
+    class KetuaKelompokTani {
+        +registerFarmer(farmerData)
+        +manageFarmers()
+    }
+    class Poktan {
+        +BigInteger id
+        +String nama_poktan
+        +BigInteger grumbul_id
+        +users() HasMany
+    }
+    class Product {
+        +BigInteger id
+        +BigInteger user_id
+        +BigInteger infotanaman_id
+        +String name
+        +Text description
+        +String unit
+        +Decimal price
+        +Boolean is_delivery_available
+        +Boolean is_pickup_available
+        +Boolean is_active
+        +addStock(qty, reason) Void
+        +reduceStock(qty, reason) Void
+    }
+    class Stock {
+        +BigInteger id
+        +BigInteger product_id
+        +Float qty_current
+        +product() BelongsTo
+    }
+    class StockLog {
+        +BigInteger id
+        +BigInteger product_id
+        +String type
+        +Float qty
+        +String reason
+        +String reference_type
+        +BigInteger reference_id
+    }
+    class Infotanaman {
+        +BigInteger id
+        +String jenis_tanaman
+        +String musim
+        +products() HasMany
+    }
+    style User fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
+    style Poktan fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Product fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    style Stock fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    style StockLog fill:#fff3e0,stroke:#ff9800,stroke-width:1px
+    style Infotanaman fill:#eceff1,stroke:#607d8b,stroke-width:2px`,
+
+'w-a1-login': `flowchart TD
+    S(["●"]) --> HL[Halaman Login]
+    HL --> FI[Tampilkan Form: No HP & Password]
+    FI --> ISI[Pengguna Mengisi No HP & Password]
+    ISI --> KLK[Klik Tombol Masuk]
+    subgraph SYS["Sistem E-Gepatan — Proses Login"]
+        KLK --> VAL{Validasi Kredensial?}
+        VAL -->|Salah / Tidak Terdaftar| ERR[Kirim Pesan Error]
+        VAL -->|Benar & Akun Aktif| ROL{Cek Level Pengguna}
+        ROL -->|pembeli| RP[Redirect Dashboard Pembeli]
+        ROL -->|petani| RPN[Redirect Dashboard Petani]
+        ROL -->|ketua_kt| RK[Redirect Dashboard Ketua KT]
+    end
+    ERR --> FI
+    RP --> E(["●"])
+    RPN --> E
+    RK --> E
+    classDef sysNode fill:#e8f5e9,stroke:#388e3c
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    classDef endNode fill:#e1f5fe,stroke:#0288d1
+    class VAL,ROL decis
+    class RP,RPN,RK endNode`,
+
+'w-a1-register': `flowchart TD
+    S(["●"]) --> HR[Klik Daftar Akun di Halaman Login]
+    HR --> TF[Tampilkan Form Pendaftaran]
+    TF --> INP[Mengisi Nama, No HP, Alamat, Password]
+    INP --> KFM[Klik Tombol Daftar Sekarang]
+    subgraph SYS["Sistem E-Gepatan — Proses Registrasi"]
+        KFM --> VAL{Validasi Input?}
+        VAL -->|Kosong / No HP duplikat / Format salah| ERRV[Kirim Pesan Validasi Error]
+        VAL -->|Semua input valid| ENC[Hash Password dengan Bcrypt]
+        ENC --> SAV["Simpan ke tabel users (level: pembeli)"]
+        SAV --> FLS[Generate Flash Session Sukses]
+    end
+    ERRV --> TF
+    FLS --> REDIR[Redirect ke Halaman Login + Alert Sukses]
+    REDIR --> E(["●"])
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    classDef okNode fill:#e8f5e9,stroke:#388e3c
+    class VAL decis
+    class SAV,FLS okNode`,
+
+'w-a1-petani': `flowchart TD
+    S(["●"]) --> DKT[Dashboard Ketua KT — Sudah Login]
+    DKT --> HMA[Akses Menu Manajemen Petani]
+    HMA --> FTP[Klik Tambah Akun Petani]
+    FTP --> INP[Isi Nama, No HP, Alamat, Password Default]
+    INP --> KDP[Klik Tombol Daftar Petani]
+    subgraph SYS["Sistem E-Gepatan — Proses Registrasi Petani"]
+        KDP --> VAL{Validasi Input?}
+        VAL -->|No HP duplikat / nama kosong| ERR[Kirim Alert Error]
+        VAL -->|Data valid| AID[Ambil poktan_id dari Sesi Ketua KT]
+        AID --> ENC[Hash Password dengan Bcrypt]
+        ENC --> SAV["Simpan ke tabel users\n(level: petani, poktan_id: dari Ketua KT)"]
+        SAV --> KON[Kirim Alert Sukses]
+    end
+    ERR --> FTP
+    KON --> BACK[Kembali ke Halaman Manajemen + Petani Tampil di List]
+    BACK --> E(["●"])
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    classDef okNode fill:#e8f5e9,stroke:#388e3c
+    class VAL decis
+    class SAV,KON okNode`,
+
+'w-a1-produk': `flowchart TD
+    S(["●"]) --> LOGIN[Petani Login & Akses Menu Kelola Produk]
+    LOGIN --> DLIST[Tampilkan Daftar Produk Petani]
+    DLIST --> ACT{Pilih Aksi}
+
+    ACT -->|Tambah Produk| AA[Klik Tambah Produk]
+    AA --> FAD[Form Tambah Produk]
+    FAD --> IAD[Isi Form & Upload Foto]
+    IAD --> SAD[Klik Simpan Produk]
+    subgraph ST["Proses Tambah"]
+        SAD --> VTA{Validasi?}
+        VTA -->|Tidak Valid| ETA[Error Notifikasi]
+        VTA -->|Valid| SVP[Simpan ke tabel products]
+        SVP --> IST[Inisialisasi Stok 0 di tabel stocks]
+        IST --> OKA[Notifikasi Sukses]
+    end
+    ETA --> FAD
+    OKA --> DLIST
+
+    ACT -->|Edit Produk| AE[Klik Edit pada Produk]
+    AE --> FED[Form Edit Produk terisi Data]
+    FED --> IED[Ubah Informasi Produk]
+    IED --> SED[Klik Perbarui Produk]
+    subgraph SE["Proses Edit"]
+        SED --> VTE{Validasi?}
+        VTE -->|Tidak Valid| ETE[Error Notifikasi]
+        VTE -->|Valid| UPD[Update Record di tabel products]
+        UPD --> OKE[Notifikasi Sukses]
+    end
+    ETE --> FED
+    OKE --> DLIST
+
+    ACT -->|Arsipkan| AR[Klik Arsipkan]
+    AR --> CONF[Dialog Konfirmasi]
+    CONF --> SARV[Klik Ya, Arsipkan]
+    subgraph SA["Proses Arsip"]
+        SARV --> SIA["Update is_active = false di tabel products"]
+        SIA --> OKR[Notifikasi Sukses & Sembunyikan dari Katalog]
+    end
+    OKR --> DLIST
+
+    DLIST --> E(["●"])
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    class VTA,VTE,ACT decis`,
+
+'w-a1-pengiriman': `flowchart TD
+    S(["●"]) --> LOGIN[Petani Login & Akses Detail Produk]
+    LOGIN --> DISP[Tampilkan Dua Toggle Opsi Pengiriman]
+    DISP --> DEL["Toggle 1: Jasa Antar (is_delivery_available)"]
+    DISP --> PIC["Toggle 2: Ambil di Tempat (is_pickup_available)"]
+
+    DEL --> TGLD[Petani Menggeser Toggle Jasa Antar ON/OFF]
+    TGLD --> APPD["Sistem Ubah State menjadi true/false"]
+    APPD --> SAVE
+
+    PIC --> TRYOFF[Petani Mencoba Mematikan Toggle Ambil di Tempat]
+    TRYOFF --> LOCK[Sistem Mengunci Toggle - Read Only]
+    LOCK --> WARN["⚠ Tampilkan: Opsi Ambil di Tempat wajib aktif"]
+    WARN --> DISP
+
+    SAVE[Petani Klik Tombol Simpan] --> SUB[Kirim Konfigurasi ke Server]
+    subgraph SYS["Proses Penyimpanan di Server"]
+        SUB --> DBSV["Simpan is_delivery_available & is_pickup_available\nke tabel products"]
+        DBSV --> OKRES[Kirim Respon Sukses]
+    end
+    OKRES --> BACK[Kembali ke Kelola Produk + Alert Sukses]
+    BACK --> E(["●"])
+    classDef warn fill:#ffebee,stroke:#c62828,color:#b71c1c
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    class WARN warn`,
+
+/* ══ ITERASI 2 ══════════════════════════════════════════════════════ */
+'w-uc2': `flowchart LR
+    PB["🛒 Pembeli"]
+    PT["👨‍🌾 Petani"]
+    GP["🌾 Gapoktan"]
+    subgraph SYS["Sistem E-Gepatan — Iterasi 2"]
+        UC6(["US-06: Checkout Pesanan"])
+        UC7(["US-07: Ubah Status Pesanan"])
+        UC8(["US-08: Rekomendasi Kendaraan (Fuzzy)"])
+        UC9(["US-09: Setting Tarif Ongkir per KM"])
+        UC10(["US-10: Sesuaikan Ongkos Kirim"])
+    end
+    PB --> UC6
+    PT --> UC7
+    PT --> UC8
+    PT --> UC10
+    GP --> UC9
+    classDef actor fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b
+    classDef uc fill:#fff8e1,stroke:#ffb300,stroke-width:2px,color:#b57c00
+    class PB,PT,GP actor
+    class UC6,UC7,UC8,UC9,UC10 uc`,
+
+'w-class2': `classDiagram
+    User "1" --o "0..*" Order : hasMany Buyer
+    User "1" --o "0..*" Order : hasMany Seller
+    Order "1" *-- "1..*" OrderItem : composition
+    Order "1" *-- "0..1" Shipment : composition
+    OrderItem "0..*" o-- "1" Product : belongsTo
+    Shipment "0..*" o-- "1" Vehicle : belongsTo
+    Shipment ..> FuzzyShippingService : uses
+    class User {
+        +BigInteger id
+        +String name
+        +String no_hp
+        +String level
+        +Decimal latitude
+        +Decimal longitude
+    }
+    class Order {
+        +BigInteger id
+        +BigInteger buyer_id
+        +BigInteger seller_id
+        +Decimal total_product_price
+        +Decimal shipping_cost
+        +Decimal adjustment_cost
+        +String adjustment_note
+        +Decimal total_final
+        +String status
+        +String delivery_type
+        +String payment_proof
+        +recalculate() Void
+    }
+    class OrderItem {
+        +BigInteger id
+        +BigInteger order_id
+        +BigInteger product_id
+        +Float qty
+        +Decimal price
+        +getSubtotalAttribute() Float
+    }
+    class Product {
+        +BigInteger id
+        +String name
+        +Decimal price
+        +reduceStock(qty, reason) Void
+        +addStock(qty, reason) Void
+    }
+    class Shipment {
+        +BigInteger id
+        +BigInteger order_id
+        +String address
+        +Decimal latitude
+        +Decimal longitude
+        +Float distance
+        +Float weight
+        +String vehicle_recommendation
+        +BigInteger vehicle_selected
+        +Decimal shipping_cost
+        +String proof_image
+    }
+    class Vehicle {
+        +BigInteger id
+        +String name
+        +Float capacity
+        +Decimal cost_per_km
+        +shipments() HasMany
+    }
+    class FuzzyShippingService {
+        +recommendVehicle(jarak, berat) String
+        -fuzzifikasiJarak(jarak) Array
+        -fuzzifikasiBerat(berat) Array
+    }
+    style Order fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    style OrderItem fill:#fff3e0,stroke:#e65100,stroke-width:1px
+    style Shipment fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style Vehicle fill:#e1f5fe,stroke:#01579b,stroke-width:1px
+    style FuzzyShippingService fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style User fill:#eceff1,stroke:#37474f,stroke-width:2px
+    style Product fill:#eaeaea,stroke:#555,stroke-width:1px`,
+
+'w-a2-checkout': `flowchart TD
+    S(["●"]) --> VC[Pembeli Buka Halaman Keranjang]
+    VC --> CKO[Klik Tombol Checkout]
+    CKO --> DF[Tampilkan Form Alamat & Opsi Pengiriman]
+    DF --> FFL[Isi Alamat, Pinpoint Lat/Long, Pilih Metode]
+    FFL --> SUB[Klik Proses Pesanan]
+    subgraph SYS["Proses Checkout di Server"]
+        SUB --> VAL{Input Valid?}
+        VAL -->|Tidak Valid| ERRV[Kirim Pesan Error]
+        VAL -->|Valid| MET{Opsi Pengiriman?}
+        MET -->|Pickup / Ambil Sendiri| SPU[Pecah Keranjang per Seller]
+        SPU --> CPU["Buat records orders per Seller\nshipping_cost=0, status=WAITING_PAYMENT"]
+        MET -->|Delivery / Jasa Antar| CALC[Hitung Jarak via Haversine Formula]
+        CALC --> CW[Hitung Berat Total Pesanan]
+        CW --> FUZ[Panggil FuzzyShippingService]
+        FUZ --> SDE[Pecah Keranjang per Seller]
+        SDE --> CDE["Buat records orders per Seller\nstatus=WAITING_SHIPPING"]
+        CDE --> CSH["Buat record shipments\n(Rekomendasi Kendaraan tersimpan)"]
+        CPU --> CLR[Hapus Keranjang Belanja Pembeli]
+        CSH --> CLR
+        CLR --> OKRES[Redirect Sukses]
+    end
+    ERRV --> DF
+    OKRES --> HIST[Halaman Daftar Transaksi Pembeli]
+    HIST --> E(["●"])
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    class VAL,MET decis`,
+
+'w-a2-status': `flowchart TD
+    S(["●"]) --> CHK{Pembeli Checkout}
+    CHK -->|DELIVERY dipilih| WS["WAITING_SHIPPING\nMenunggu konfigurasi ongkir dari petani"]
+    CHK -->|PICKUP dipilih| WP["WAITING_PAYMENT\nMenunggu pembayaran pembeli"]
+    WS -->|Petani simpan konfigurasi pengiriman| WP
+    WS -->|Dibatalkan Pembeli/Petani| CAN
+    WP -->|Pembeli upload bukti transfer| PAI["PAID\nPembayaran dikonfirmasi, petani siapkan barang"]
+    WP -->|Dibatalkan sebelum bayar| CAN
+    PAI -->|Petani mengirimkan barang| SHP["SHIPPED\nBarang dalam perjalanan ke pembeli"]
+    SHP -->|Petani upload bukti pengiriman| DONE["DONE\nTransaksi selesai"]
+    CAN["CANCELED\nPesanan dibatalkan"] --> RST["Sistem kembalikan stok otomatis\n(addStock - IN Log: batal_order)"]
+    RST --> E(["●"])
+    DONE --> E
+    classDef waiting fill:#ffebee,stroke:#c62828
+    classDef paid fill:#e8f5e9,stroke:#1b5e20
+    classDef shipped fill:#e1f5fe,stroke:#01579b
+    classDef done fill:#eceff1,stroke:#37474f
+    classDef canceled fill:#eaeaea,stroke:#555
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    class WS,WP waiting
+    class PAI paid
+    class SHP shipped
+    class DONE done
+    class CAN,RST canceled
+    class CHK decis`,
+
+'w-a2-fuzzy': `flowchart TD
+    S(["●"]) --> INP["Terima Input: Jarak (km) & Berat (kg)"]
+    subgraph F1["Step 1: Fuzzifikasi"]
+        INP --> FJ["Hitung Derajat Keanggotaan Jarak\nDekat (0-15km) / Sedang (5-30km) / Jauh (>20km)"]
+        INP --> FB["Hitung Derajat Keanggotaan Berat\nRingan (0-50kg) / Sedang (20-150kg) / Berat (>100kg)"]
+    end
+    subgraph F2["Step 2: Inferensi — 9 Aturan Fuzzy (MIN Composition)"]
+        FJ --> RULES["R1: Dekat+Ringan → Motor\nR2: Dekat+Sedang → Pickup\nR3: Dekat+Berat → Truck\nR4: Sedang+Ringan → Motor\nR5: Sedang+Sedang → Pickup\nR6: Sedang+Berat → Truck\nR7: Jauh+Ringan → Motor\nR8: Jauh+Sedang → Pickup\nR9: Jauh+Berat → Truck"]
+        FB --> RULES
+    end
+    subgraph F3["Step 3: Agregasi (Max Composition)"]
+        RULES --> AGG["μMotor = Max(R1,R4,R7)\nμPickup = Max(R2,R5,R8)\nμTruck = Max(R3,R6,R9)"]
+    end
+    subgraph F4["Step 4: Defuzzifikasi (Sugeno Weight Average)"]
+        AGG --> CRISP["Crisp = (μMotor×25 + μPickup×50 + μTruck×75)\n        / (μMotor + μPickup + μTruck)"]
+        CRISP --> ZERO{Total Predikat = 0?}
+        ZERO -->|Ya| DEFM[Default: Motor]
+        ZERO -->|Tidak| CLASS{Klasifikasi Nilai Crisp}
+        CLASS -->|Crisp < 37.5| RM[Rekomendasi: MOTOR]
+        CLASS -->|37.5 ≤ Crisp < 62.5| RP[Rekomendasi: PICKUP]
+        CLASS -->|Crisp ≥ 62.5| RT[Rekomendasi: TRUK]
+    end
+    DEFM --> OUT[Tampilkan Rekomendasi di Detail Pesanan Petani]
+    RM --> OUT
+    RP --> OUT
+    RT --> OUT
+    OUT --> E(["●"])
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    classDef result fill:#e8f5e9,stroke:#388e3c
+    class ZERO,CLASS decis
+    class RM,RP,RT,DEFM result`,
+
+'w-a2-tarif': `flowchart TD
+    S(["●"]) --> DGP[Dashboard Gapoktan — Sudah Login]
+    DGP --> HTK[Akses Menu Tarif Kendaraan]
+    HTK --> DISP["Ambil Data dari tabel vehicles\n(Motor, Pickup, Truk & tarif per km saat ini)"]
+    DISP --> INP["Input Nominal Tarif Baru per KM\nuntuk tiap jenis kendaraan"]
+    INP --> KSP[Klik Tombol Simpan Tarif]
+    subgraph SYS["Sistem E-Gepatan — Proses Simpan Tarif"]
+        KSP --> VAL{Validasi Nominal?}
+        VAL -->|Kosong / bukan angka / negatif| ERRV[Tampilkan Alert Error]
+        VAL -->|Valid & positif| SAV["Update cost_per_km di tabel vehicles"]
+        SAV --> NOTIF[Alert Sukses]
+    end
+    ERRV --> INP
+    NOTIF --> BACK[Kembali ke Halaman Tarif + Update Tampil Real-Time]
+    BACK --> E(["●"])
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    classDef ok fill:#e8f5e9,stroke:#388e3c
+    class VAL decis
+    class SAV,NOTIF ok`,
+
+'w-a2-ongkir': `flowchart TD
+    S(["●"]) --> OPEN["Petani Buka Detail Pesanan\nStatus: WAITING_SHIPPING"]
+    OPEN --> DISP["Tampilkan Info Logistik:\nJarak, Berat Total, Rekomendasi Kendaraan (Fuzzy)"]
+    DISP --> CVH["Petani Pilih Kendaraan\n(default = rekomendasi, dapat di-override)"]
+    CVH --> CALC["Sistem Hitung Ongkir Dasar:\nOngkir = Jarak × Tarif per KM Kendaraan"]
+    CALC --> SHOW[Tampilkan Ongkir Dasar ke Petani]
+    SHOW --> ADJ["Petani Isi Biaya Penyesuaian (opsional)\n& Catatan Penyesuaian"]
+    ADJ --> SAVE[Klik Simpan & Kirim Tagihan]
+    subgraph SYS["Proses Update di Server (OrderController@setShipment)"]
+        SAVE --> VAL{Input Valid?}
+        VAL -->|Tidak Valid| ERRV[Kirim Pesan Error]
+        VAL -->|Valid| SSH["Simpan Kendaraan & Ongkir ke tabel shipments"]
+        SSH --> RTOT["Hitung Ulang Total:\nTotal Final = Harga + Ongkir + Penyesuaian"]
+        RTOT --> UPORD["Update tabel orders:\nshipping_cost, adjustment_cost, total_final\nstatus → WAITING_PAYMENT"]
+        UPORD --> OKRES[Kirim Sinyal Sukses]
+    end
+    ERRV --> SHOW
+    OKRES --> BACK[Kembali ke Daftar Pesanan + Alert Sukses]
+    BACK --> E(["●"])
+    classDef decis fill:#fff9c4,stroke:#f9a825
+    classDef ok fill:#e8f5e9,stroke:#388e3c
+    class VAL decis
+    class UPORD,OKRES ok`,
+
+/* ══ ITERASI 3 ══════════════════════════════════════════════════════ */
+'w-uc3': `flowchart LR
+    PT["👨‍🌾 Petani"]
+    GP["🌾 Gapoktan"]
+    subgraph SYS["Sistem E-Gepatan — Iterasi 3"]
+        UC12(["US-12: Lihat Laporan Penjualan"])
+        UC13(["US-13: Lihat Rekap Transaksi Poktan"])
+    end
+    PT --> UC12
+    GP --> UC13
+    classDef actor fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b
+    classDef uc fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20
+    class PT,GP actor
+    class UC12,UC13 uc`,
+
+'w-class3': `classDiagram
+    OrderController ..> LaporanPenjualan : generates
+    OrderController ..> RekapTransaksiPoktan : generates
+    LaporanPenjualan "1" o-- "0..*" Order : aggregates
+    LaporanPenjualan "1" o-- "0..*" OrderItem : aggregates
+    RekapTransaksiPoktan "1" o-- "0..*" Poktan : groups
+    RekapTransaksiPoktan "1" o-- "0..*" Order : counts
+    class OrderController {
+        +laporanPenjualan(Request) JsonResponse
+        +rekapTransaksiPoktan(Request) JsonResponse
+    }
+    class LaporanPenjualan {
+        +Integer total_orders
+        +Integer done_orders
+        +Integer active_orders
+        +Map status_counts
+        +List by_product_summary
+    }
+    class RekapTransaksiPoktan {
+        +BigInteger poktan_id
+        +String nama_poktan
+        +Integer total_orders
+        +Map status_counts
+    }
+    class Poktan {
+        +BigInteger id
+        +String nama_poktan
+        +users() HasMany
+    }
+    class Order {
+        +BigInteger id
+        +BigInteger buyer_id
+        +String status
+        +items() HasMany
+    }
+    class OrderItem {
+        +BigInteger id
+        +BigInteger order_id
+        +BigInteger product_id
+        +BigInteger seller_id
+        +Float qty
+    }
+    style OrderController fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    style LaporanPenjualan fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style RekapTransaksiPoktan fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style Poktan fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1.5px
+    style Order fill:#fff3e0,stroke:#e65100,stroke-width:1.5px
+    style OrderItem fill:#fff3e0,stroke:#e65100,stroke-width:1px`,
+
+'w-a3-laporan': `flowchart TD
+    S(["●"]) --> MENU[Petani Akses Menu Laporan Penjualan]
+    MENU --> REQ[Sistem Kirim Request ke Server]
+    subgraph SYS["Proses Kueri Agregasi — OrderController@laporanPenjualan"]
+        REQ --> GID[Identifikasi seller_id dari Sesi Login]
+        GID --> QSM["Query tabel orders filter seller_id\nHitung: Total, Selesai (DONE), Aktif, per-Status"]
+        GID --> QPR["Query tabel order_items (non-CANCELED)\nAgregas per product_id:\nSUM(qty), COUNT(orders)"]
+        QSM --> BLDJ[Kemas data jadi JSON: summary + by_product]
+        QPR --> BLDJ
+        BLDJ --> SEND[Kirim JSON ke Browser]
+    end
+    subgraph UI["Tampilan Dasbor Laporan di Ponsel Petani"]
+        SEND --> RUI[Sistem Render Halaman]
+        RUI --> CARD["Kartu Info:\nTotal Orders / Done / Active"]
+        RUI --> CHART[Grafik Persebaran Status Pesanan]
+        RUI --> TABLE["Tabel Ringkasan per Produk:\nNama, Satuan, Total Qty Terjual, Frekuensi Order"]
+    end
+    TABLE --> E(["●"])
+    classDef sysNode fill:#e8f5e9,stroke:#388e3c
+    classDef uiNode fill:#e3f2fd,stroke:#1565c0
+    class CARD,CHART,TABLE uiNode`,
+
+'w-a3-rekap': `flowchart TD
+    S(["●"]) --> MENU[Gapoktan Akses Menu Rekap Poktan]
+    MENU --> REQ[Sistem Kirim Request ke Server]
+    subgraph SYS["Proses Kueri Agregasi Terproteksi — OrderController@rekapTransaksiPoktan"]
+        REQ --> JOIN["JOIN Lintas Tabel:\norders ⨝ order_items ⨝ users ⨝ poktans"]
+        JOIN --> RESTRICT["Batasi Kolom Kueri:\nHanya poktan.id, nama_poktan, orders.status\nABAIKAN semua kolom nominal (harga, total, dsb.)"]
+        RESTRICT --> COUNT["Hitung Jumlah Transaksi:\nCOUNT(DISTINCT orders.id)"]
+        COUNT --> GROUP["Kelompokkan per poktan.id dan orders.status"]
+        GROUP --> FMT["Kemas JSON per Poktan:\npoktan_id, nama_poktan, total_orders, status_counts"]
+        FMT --> SEND[Kirim JSON ke Browser]
+    end
+    subgraph UI["Tampilan Dasbor Rekap Poktan Gapoktan"]
+        SEND --> RUI[Sistem Render Halaman]
+        RUI --> FILTER[Filter Pencarian / Periode Waktu]
+        RUI --> TABLE["Tabel Rekapitulasi:\nNama Poktan | Total Pesanan | Pesanan Selesai | Pesanan Aktif"]
+    end
+    TABLE --> E(["●"])
+    classDef uiNode fill:#e3f2fd,stroke:#1565c0
+    classDef privNode fill:#ffebee,stroke:#c62828
+    class TABLE,FILTER uiNode
+    class RESTRICT privNode`
+
+};
+
+/* ─── Render ──────────────────────────────────────────────────────── */
+let renderCount = 0;
+async function renderAll() {
+  for (const [wrapperId, code] of Object.entries(DIAGRAMS)) {
+    const wrapper = document.getElementById(wrapperId);
+    if (!wrapper) continue;
+    try {
+      const uid = 'mmd-' + (++renderCount);
+      const { svg } = await mermaid.render(uid, code);
+      wrapper.innerHTML = svg;
+      const svgEl = wrapper.querySelector('svg');
+      if (svgEl) {
+        svgEl.style.maxWidth = '100%';
+        svgEl.style.height = 'auto';
+      }
+    } catch (err) {
+      console.error('Mermaid error on', wrapperId, err);
+      wrapper.innerHTML = `<div class="error-msg">⚠ Gagal merender diagram.<br><small>${err.message || err}</small></div>`;
+    }
+  }
+}
+
+/* ─── Tab navigation ──────────────────────────────────────────────── */
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+/* ─── Download PNG ────────────────────────────────────────────────── */
+function downloadPng(wrapperId, filename) {
+  const wrapper = document.getElementById(wrapperId);
+  const svgEl = wrapper && wrapper.querySelector('svg');
+  if (!svgEl) { alert('Diagram belum selesai dirender. Tunggu sebentar lalu coba lagi.'); return; }
+
+  const clone = svgEl.cloneNode(true);
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+
+  // Inject white background
+  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bg.setAttribute('width', '100%');
+  bg.setAttribute('height', '100%');
+  bg.setAttribute('fill', 'white');
+  clone.insertBefore(bg, clone.firstChild);
+
+  // Get rendered size
+  const rect = svgEl.getBoundingClientRect();
+  const W = Math.max(rect.width, 200);
+  const H = Math.max(rect.height, 100);
+  clone.setAttribute('width', W);
+  clone.setAttribute('height', H);
+
+  const svgStr = new XMLSerializer().serializeToString(clone);
+  const encoded = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+
+  const scale = 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = W * scale;
+  canvas.height = H * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0, W * scale, H * scale);
+    const a = document.createElement('a');
+    a.download = filename + '.png';
+    a.href = canvas.toDataURL('image/png', 1.0);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+  img.onerror = () => {
+    // Fallback: download as SVG
+    const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.download = filename + '.svg';
+    a.href = url;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+  img.src = encoded;
+}
+
+document.addEventListener('DOMContentLoaded', renderAll);
+</script>
+</body>
+</html>
